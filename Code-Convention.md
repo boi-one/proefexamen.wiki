@@ -4,7 +4,7 @@
 1: Start comments off with a space
 
 Example:
-```
+```cpp
 // This is a comment
 ```
   
@@ -12,7 +12,7 @@ Example:
 2: Private access modifier is IMPLICIT
 
 Example:
-```
+```cpp
 private string Name; // incorrect
 string Name; // correct
 ```
@@ -21,7 +21,7 @@ string Name; // correct
 3: Align variable names
 
 Example:
-```
+```cpp
 int    A;
 float  B;
 bool[] C;
@@ -30,7 +30,7 @@ bool[] C;
 4: Attributes have to be above the declaration
 
 Example:
-```
+```cpp
 // correct:
 [SerializeField]
 int health;
@@ -42,7 +42,7 @@ int health;
 5: If there's only ever one instance of some MonoBehaviour class, we use the singleton pattern and create a static reference to it set in it's Awake()
 
 Example:
-```
+```cpp
 class RoundManager : MonoBehaviour
 {
     public static RoundManager reference;
@@ -53,7 +53,7 @@ class RoundManager : MonoBehaviour
 6: Variable names have to be typed out FULLY if either they're public or they're not self explanatory
 
 Example:
-```
+```cpp
 // not wrong
 foreach(var c in Clients)
 {
@@ -69,7 +69,7 @@ List<string> pfj; // we got no idea what this is
 8: Backing fields of properties names' have to be prepended with an underscore and start with a non capital letter
 
 Example:
-```
+```cpp
 
 // correct:
 float Health
@@ -79,11 +79,45 @@ float Health
 } float _health;
 
 // incorrect:
+float Health
+{
+    get => Health2;
+    set => Health2 = value;
+}
+float Health2
 
 ```
 
 9: Avoid code duplication
+
 Example:
+```cpp
+void Addition(int amount) { }
+void Multiplication(int multiplier) { }
+void Percentage(int number) { }
+
+// incorrect:
+List<Stat> stats = new();
+foreach(Stat s in stats)
+    Addition(4);
+foreach(Stat s in stats)
+    Multiplication(10);
+foreach(Stat s in stats)
+    Percentage(25);
+
+// correct:
+foreach(var e in new(Action, int)[]
+{
+    (Addition, 4),
+    (Multiplication, 10)
+    (Percentage, 25)
+})
+{
+    foreach(Stat s in stats)
+        e.Item1(e.Item2);
+}
+```
 
 
-10: 
+10: Open/closed principle  
+Stuff has to be open to extension, closed to modification.
