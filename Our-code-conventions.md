@@ -136,6 +136,7 @@ foreach(var e in new(Action, int)[]
 
 ***
 
+# Less specific
 10: Open/closed principle  
   
 Things have to be open to extension, closed to modification.  
