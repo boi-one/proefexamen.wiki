@@ -1,6 +1,3 @@
-# Our code conventions
-
-
 1: Start comments off with a space
 
 Example:
