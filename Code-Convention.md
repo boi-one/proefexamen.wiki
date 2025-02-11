@@ -5,9 +5,11 @@
 
 Example:
 ```cpp
-// This is a comment
+// This is a comment that is following the convention
+//This is a comment that isn't following the convention
 ```
-  
+
+***
   
 2: Private access modifier is IMPLICIT
 
@@ -16,9 +18,10 @@ Example:
 private string Name; // incorrect
 string Name; // correct
 ```
-  
-  
-3: Align variable names
+
+***
+
+3: Align variable names (for groups of related variables)
 
 Example:
 ```cpp
@@ -26,6 +29,8 @@ int    A;
 float  B;
 bool[] C;
 ```
+
+***
 
 4: Attributes have to be above the declaration
 
@@ -35,9 +40,15 @@ Example:
 [SerializeField]
 int health;
 
+// correct:
+[Flags]
+enum AttackTypes { none, normal, heavy, special } 
+
 // incorrect:
 [SerializeField] string name;
 ```
+
+***
 
 5: If there's only ever one instance of some MonoBehaviour class, we use the singleton pattern and create a static reference to it set in it's Awake()
 
@@ -49,6 +60,8 @@ class RoundManager : MonoBehaviour
     void Awake() => refer = this;
 }
 ```
+
+***
 
 6: Variable names have to be typed out FULLY if either they're public or they're not self explanatory
 
@@ -64,7 +77,11 @@ foreach(var c in Clients)
 List<string> pfj; // we got no idea what this is
 ```
 
-7: You may not use the var keyword for default types (int, string, char, float, double, etc.)
+***
+
+7: You may not use the `var` keyword for default types (`int`, `string`, `char`, `float`, `double`, etc.)
+
+***
 
 8: Backing fields of properties names' have to be prepended with an underscore and start with a non capital letter
 
@@ -87,6 +104,8 @@ float Health
 float Health2
 
 ```
+
+***
 
 9: Avoid code duplication
 
@@ -118,6 +137,9 @@ foreach(var e in new(Action, int)[]
 }
 ```
 
+***
 
 10: Open/closed principle  
-Stuff has to be open to extension, closed to modification.
+  
+Things have to be open to extension, closed to modification.  
+If you've made some system, make it possible to add-on functionality without modifying the original code!
