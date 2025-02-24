@@ -18,6 +18,17 @@ string Name; // correct
 
 ***
 
+3: Align variable names (for groups of related variables)
+
+Example:
+```cpp
+int    A;
+float  B;
+bool[] C;
+```
+
+***
+
 4: Attributes have to be above the declaration
 
 Example:
