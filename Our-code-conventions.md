@@ -18,7 +18,7 @@ string Name; // correct
 
 ***
 
-4: Attributes have to be above the declaration
+3: Attributes have to be above the declaration
 
 Example:
 ```cpp
@@ -36,7 +36,7 @@ enum AttackTypes { none, normal, heavy, special }
 
 ***
 
-5: If there's only ever one instance of some MonoBehaviour class, we use the singleton pattern and create a static reference to it set in it's Awake()
+4: If there's only ever one instance of some MonoBehaviour class, we use the singleton pattern and create a static reference to it set in it's Awake()
 
 Example:
 ```cpp
@@ -49,7 +49,7 @@ class RoundManager : MonoBehaviour
 
 ***
 
-6: Variable names have to be typed out FULLY if either they're public or they're not self explanatory
+5: Variable names have to be typed out FULLY if either they're public or they're not self explanatory
 
 Example:
 ```cpp
@@ -65,11 +65,11 @@ List<string> pfj; // we got no idea what this is
 
 ***
 
-7: You may not use the `var` keyword for default types (`int`, `string`, `char`, `float`, `double`, etc.)
+6: You may not use the `var` keyword for default types (`int`, `string`, `char`, `float`, `double`, etc.)
 
 ***
 
-8: Backing fields of properties names' have to be prepended with an underscore and start with a non capital letter
+7: Backing fields of properties names' have to be prepended with an underscore and start with a non capital letter
 
 Example:
 ```cpp
@@ -93,7 +93,7 @@ float Health2
 
 ***
 
-9: Avoid code duplication
+8: Avoid code duplication
 
 Example:
 ```cpp
@@ -126,7 +126,7 @@ foreach(var e in new(Action, int)[]
 ***
 
 # Less specific
-10: Open/closed principle  
+9: Open/closed principle  
   
 Things have to be open to extension, closed to modification.  
 If you've made some system, make it possible to add-on functionality without modifying the original code!
