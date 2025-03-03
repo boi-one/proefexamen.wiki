@@ -42,3 +42,19 @@ flowchart TD
 ```
 
 # Camera controls
+
+## Looking around
+If you want to look around, you should hold right click and then you can look in any direction on the selected object. You can select objects by left clicking.
+
+## Zooming
+You can scroll by using your scroll wheel. You can zoom even if you haven't selected a object.
+
+```mermaid
+flowchart TD
+    A["Camera Controls"] --> B("Looking Around") & n1["Zooming"]
+    n1 --> n2["Zoom In/Out"]
+    B --> n3["Select object"]
+    n3 --> n4["Move mouse to look around"]
+    n3 --> n2
+
+```
