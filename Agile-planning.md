@@ -1,7 +1,22 @@
 het [Trello](https://trello.com/b/BXVrQRq4/proef-proeve-examen) bord
 
 
-| First Header  | Second Header |
-| ------------- | ------------- |
-| Content Cell  | Content Cell  |
-| Content Cell  | Content Cell  |
+
+## Wat hadden we elke dag gedaan?
+|  Datum           | Persoon       | Taak |
+| ------------- | ------------- | ---- |
+| 25 Februari   | Sil | ???      |
+| ^             | Boi | ???     |
+| ^             | Teo | ???     |
+| 26 Februari   | Sil | ???      |
+| ^             | Boi | ???     |
+| ^             | Teo | ???     |
+| 27 Februari   | Sil | ???      |
+| ^             | Boi | ???     |
+| ^             | Teo | ???     |
+| 28 Februari   | Sil | ???      |
+| ^             | Boi | ???     |
+| ^             | Teo | ???     |
+| 03 Maart      | Sil | Gewerkt aan functional & technische ontwerpen      |
+| ^             | Boi | ^     |
+| ^             | Teo | ^     |
