@@ -20,5 +20,25 @@ flowchart TD
 ```
 
 # Tool-usage
+```mermaid
+flowchart TD
+    n1["Tool selection"] --> n2["Borstel <br><br>(cleans dirt)"] & n5["Boor <br><br>(cleans hole)"]
+    n2 --> n3["Dirt affliction <br>"] & n6["Hole affliction <br>"]
+    n3 --> n4["affliction amount decreases <br>"] & n8["wrong tool <br>(affliction amount increases ) <br>"]
+    n5 --> n6 & n3
+    n6 --> n7["affliction amount decreases <br>"] & n8
+    n9["legenda:<br>green = good<br>red = bad"]
+
+    n1@{ shape: rect}
+    n9@{ shape: rect}
+    linkStyle 2 stroke:#00C853,fill:none
+    linkStyle 3 stroke:#D50000,fill:none
+    linkStyle 4 stroke:#00C853,fill:none
+    linkStyle 5 stroke:#D50000,fill:none
+    linkStyle 6 stroke:#00C853,fill:none
+    linkStyle 7 stroke:#D50000,fill:none
+    linkStyle 8 stroke:#00C853,fill:none
+    linkStyle 9 stroke:#D50000,fill:none
+```
 
 # Camera controls
