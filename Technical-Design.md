@@ -1,3 +1,4 @@
+<!-- vim: set nofoldenable: -->
 Description;  
   
 This document contains the technical designs for the features in our game.
