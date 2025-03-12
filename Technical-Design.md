@@ -17,7 +17,7 @@ flowchart TD
     n1@{ shape: rect}
 ```
 
-# /// **[CameraControl](https://github.com/boi-one/proefexamen/blob/Development/Assets/Scripts/CameraControl.cs "script") Script** \\\
+# // **[CameraControl](https://github.com/boi-one/proefexamen/blob/Development/Assets/Scripts/CameraControl.cs "script") Script** \\
 
 ## **1. Overview**
 The [`CameraControl`](https://github.com/boi-one/proefexamen/blob/Development/Assets/Scripts/CameraControl.cs "script") script is a Unity C# script designed to control the camera's movement, rotation, and zooming behavior. It allows the camera to pivot around a specified point, zoom in and out, and rotate based on user input (mouse movements and scroll wheel).
@@ -203,7 +203,7 @@ public class CameraControl : Interaction
 ## **8. Conclusion**
 The [`CameraControl`](https://github.com/boi-one/proefexamen/blob/Development/Assets/Scripts/CameraControl.cs "script") script provides a flexible and intuitive way to control a camera in a 3D environment. With improvements such as smooth transitions and input customization, it can be adapted for various use cases, including games, simulations, and interactive applications.
 
-# /// **[ScoreSystem](https://github.com/boi-one/proefexamen/blob/Development/Assets/Scripts/ScoreSystem.cs "script") Script** \\\
+# // **[ScoreSystem](https://github.com/boi-one/proefexamen/blob/Development/Assets/Scripts/ScoreSystem.cs "script") Script** \\
 
 ## **1. Overview**
 The [`ScoreSystem`](https://github.com/boi-one/proefexamen/blob/Development/Assets/Scripts/ScoreSystem.cs "script") script is a Unity C# script designed to manage scoring, progress tracking, and game state transitions (e.g., winning or losing) in a game. It uses a singleton pattern (`SingletonMonobehaviour`) to ensure only one instance exists in the scene. The script tracks player progress, updates a timer, and triggers events based on game conditions (e.g., time running out or completing objectives).
@@ -408,7 +408,7 @@ public class ScoreSystem : SingletonMonobehaviour<ScoreSystem>
 ## **8. Conclusion**
 The [`ScoreSystem`](https://github.com/boi-one/proefexamen/blob/Development/Assets/Scripts/ScoreSystem.cs "script") script provides a robust system for managing scoring, progress tracking, and game state transitions. It is highly customizable and can be adapted for various game mechanics and scenarios. With improvements such as dynamic difficulty adjustment and additional feedback mechanisms, it can enhance the player experience significantly.
 
-# /// **[`Interaction`](https://github.com/boi-one/proefexamen/blob/Development/Assets/Scripts/Interaction.cs "script") Script** \\\
+# // **[`Interaction`](https://github.com/boi-one/proefexamen/blob/Development/Assets/Scripts/Interaction.cs "script") Script** \\
 
 ## **1. Overview**
 The [`Interaction`](https://github.com/boi-one/proefexamen/blob/Development/Assets/Scripts/Interaction.cs "script") script is a Unity C# script designed to handle player interactions with objects in the scene using raycasting. It detects mouse clicks and determines if the player has clicked on an interactable object (e.g., a tooth). If the clicked object is interactable, it updates the `pivotPoint` in the [`CameraControl`](https://github.com/boi-one/proefexamen/blob/Development/Assets/Scripts/CameraControl.cs "script") script, allowing the camera to pivot around the selected object.
