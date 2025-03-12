@@ -5,7 +5,7 @@
 
 The `CameraControl` script is a Unity C# script designed to control the camera's movement, rotation, and zooming behavior. It allows the camera to pivot around a specified point, zoom in and out, and rotate based on user input (mouse movements and scroll wheel).
 
-</details>
+
 Description;  
   
 This document contains the technical designs for the features in our game.
@@ -526,3 +526,4 @@ public class Interaction : MonoBehaviour
 
 ## **8. Conclusion**
 The [`Interaction`](https://github.com/boi-one/proefexamen/blob/Development/Assets/Scripts/Interaction.cs "script") script provides a simple yet effective way to handle player interactions with objects in the scene. By updating the [`CameraControl.pivotPoint`](https://github.com/boi-one/proefexamen/blob/Development/Assets/Scripts/CameraControl.cs "script"), it enables dynamic camera movement based on player input. With improvements such as an Interactable interface and visual feedback, it can be adapted for more complex interaction systems.
+</details>
