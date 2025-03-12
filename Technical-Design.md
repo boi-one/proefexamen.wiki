@@ -17,7 +17,7 @@ flowchart TD
     n1@{ shape: rect}
 ```
 
-# **CameraControl Script**
+# **[CameraControl](https://github.com/boi-one/proefexamen/blob/Development/Assets/Scripts/CameraControl.cs "script") Script**
 
 ## **1. Overview**
 The [`CameraControl`](https://github.com/boi-one/proefexamen/blob/Development/Assets/Scripts/CameraControl.cs "script") script is a Unity C# script designed to control the camera's movement, rotation, and zooming behavior. It allows the camera to pivot around a specified point, zoom in and out, and rotate based on user input (mouse movements and scroll wheel).
@@ -203,7 +203,7 @@ public class CameraControl : Interaction
 ## **8. Conclusion**
 The [`CameraControl`](https://github.com/boi-one/proefexamen/blob/Development/Assets/Scripts/CameraControl.cs "script") script provides a flexible and intuitive way to control a camera in a 3D environment. With improvements such as smooth transitions and input customization, it can be adapted for various use cases, including games, simulations, and interactive applications.
 
-# **ScoreSystem Script**
+# **[ScoreSystem](https://github.com/boi-one/proefexamen/blob/Development/Assets/Scripts/ScoreSystem.cs "script") Script**
 
 ## **1. Overview**
 The [`ScoreSystem`](https://github.com/boi-one/proefexamen/blob/Development/Assets/Scripts/ScoreSystem.cs "script") script is a Unity C# script designed to manage scoring, progress tracking, and game state transitions (e.g., winning or losing) in a game. It uses a singleton pattern (`SingletonMonobehaviour`) to ensure only one instance exists in the scene. The script tracks player progress, updates a timer, and triggers events based on game conditions (e.g., time running out or completing objectives).
@@ -407,3 +407,114 @@ public class ScoreSystem : SingletonMonobehaviour<ScoreSystem>
 
 ## **8. Conclusion**
 The [`ScoreSystem`](https://github.com/boi-one/proefexamen/blob/Development/Assets/Scripts/ScoreSystem.cs "script") script provides a robust system for managing scoring, progress tracking, and game state transitions. It is highly customizable and can be adapted for various game mechanics and scenarios. With improvements such as dynamic difficulty adjustment and additional feedback mechanisms, it can enhance the player experience significantly.
+
+# **[`Interaction`](https://github.com/boi-one/proefexamen/blob/Development/Assets/Scripts/Interaction.cs "script") Script**
+
+## **1. Overview**
+The [`Interaction`](https://github.com/boi-one/proefexamen/blob/Development/Assets/Scripts/Interaction.cs "script") script is a Unity C# script designed to handle player interactions with objects in the scene using raycasting. It detects mouse clicks and determines if the player has clicked on an interactable object (e.g., a tooth). If the clicked object is interactable, it updates the `pivotPoint` in the [`CameraControl`](https://github.com/boi-one/proefexamen/blob/Development/Assets/Scripts/CameraControl.cs "script") script, allowing the camera to pivot around the selected object.
+
+---
+
+## **2. Key Components**
+
+### **2.1 Variables**
+- **[`CameraControl.pivotPoint`](https://github.com/boi-one/proefexamen/blob/Development/Assets/Scripts/CameraControl.cs "script") (Transform)**:
+  - A static reference to the `pivotPoint` in the [`CameraControl`](https://github.com/boi-one/proefexamen/blob/Development/Assets/Scripts/CameraControl.cs "script") script.
+  - Updated when the player clicks on an interactable object.
+
+---
+
+### **2.2 Methods**
+- **`Update()`**:
+  - Called once per frame.
+  - Calls the `RaycastDown()` method to handle interaction logic.
+
+- **`RaycastDown()`**:
+  - Detects mouse clicks (`Input.GetMouseButtonDown(0)`).
+  - Converts the mouse position from screen space to world space using `Camera.main.ScreenToWorldPoint`.
+  - Casts a ray from the camera to the mouse position to detect if an interactable object (e.g., a tooth) is clicked.
+  - Updates the [`CameraControl.pivotPoint`](https://github.com/boi-one/proefexamen/blob/Development/Assets/Scripts/CameraControl.cs "script") to the `Pivot` transform of the clicked object if it contains a `Tooth` component.
+
+---
+
+## **3. Functionality**
+
+### **3.1 Raycasting**
+- The script uses `Physics.Raycast` to detect objects under the mouse cursor when the player clicks.
+- The ray is cast from the camera's position to the mouse position in world space.
+
+### **3.2 [`Interaction`](https://github.com/boi-one/proefexamen/blob/Development/Assets/Scripts/Interaction.cs "script") Handling**
+- If the clicked object has a `Tooth` component, the script sets the [`CameraControl.pivotPoint`](https://github.com/boi-one/proefexamen/blob/Development/Assets/Scripts/CameraControl.cs "script") to the `Pivot` transform of the clicked object.
+- This allows the [`CameraControl`](https://github.com/boi-one/proefexamen/blob/Development/Assets/Scripts/CameraControl.cs "script") script to pivot the camera around the selected object.
+
+### **3.3 Connection to [`CameraControl`](https://github.com/boi-one/proefexamen/blob/Development/Assets/Scripts/CameraControl.cs "script")**
+- The [`Interaction`](https://github.com/boi-one/proefexamen/blob/Development/Assets/Scripts/Interaction.cs "script") script directly updates the [`CameraControl.pivotPoint`](https://github.com/boi-one/proefexamen/blob/Development/Assets/Scripts/CameraControl.cs "script") static variable.
+- This connection ensures that the camera can dynamically pivot around the selected object based on player interaction.
+
+---
+
+## **4. Input Handling**
+- The script listens for left mouse button clicks (`Input.GetMouseButtonDown(0)`).
+- When a click is detected, it performs a raycast to determine if an interactable object was clicked.
+
+---
+
+## **5. Potential Improvements**
+1. **Interactable Interface**:
+   - Implement the commented-out `Interactable` interface to allow more flexible interaction handling for different types of objects.
+
+2. **Multiple Interaction Types**:
+   - Add support for different interaction types (e.g., right-click, hover) by extending the `RaycastDown()` method.
+
+3. **Visual Feedback**:
+   - Provide visual feedback (e.g., highlighting) when the player hovers over or clicks on an interactable object.
+
+4. **Error Handling**:
+   - Add error handling for cases where the `Camera.main` or `Pivot` transform is missing.
+
+5. **Customizable Input**:
+   - Allow the interaction input (e.g., mouse button) to be configurable via the Unity Inspector.
+
+---
+
+## **6. Example Usage**
+1. Attach the [`Interaction`](https://github.com/boi-one/proefexamen/blob/Development/Assets/Scripts/Interaction.cs "script")` script to a GameObject in the scene (e.g., an empty GameObject or the player).
+2. Ensure that interactable objects (e.g., teeth) have a `Tooth` component and a child `Pivot` transform.
+3. When the player clicks on an interactable object, the [`CameraControl.pivotPoint`](https://github.com/boi-one/proefexamen/blob/Development/Assets/Scripts/CameraControl.cs "script") will be updated, and the camera will pivot around the selected object.
+
+---
+
+## **7. Code Structure**
+```csharp
+using System;
+using NUnit.Framework.Constraints;
+using UnityEngine;
+
+// interface Interactable
+// {
+//     public Func<bool> unInteracted { get; }
+// }
+
+public class Interaction : MonoBehaviour
+{
+    void Update() => RaycastDown();
+
+    void RaycastDown()
+    {
+        if (!Input.GetMouseButtonDown(0))
+            return;
+        
+        var screenToWorldPoint = Camera.main.ScreenToWorldPoint(Input.mousePosition + new Vector3(0, 0, 0.1f));
+        Physics.Raycast(screenToWorldPoint, (screenToWorldPoint - Camera.main.transform.position).normalized, out RaycastHit hit);
+        CameraControl.pivotPoint = hit.transform?.GetComponentInChildren<Tooth>() ? hit.transform.Find("Pivot") : null;
+        
+        // if (hit.transform?.GetComponentInChildren<Interactable>() is { } a && !a.unInteracted())
+        // {
+        //     
+        // }
+    }
+}
+```
+
+## **8. Conclusion**
+The [`Interaction`](https://github.com/boi-one/proefexamen/blob/Development/Assets/Scripts/Interaction.cs "script") script provides a simple yet effective way to handle player interactions with objects in the scene. By updating the [`CameraControl.pivotPoint`](https://github.com/boi-one/proefexamen/blob/Development/Assets/Scripts/CameraControl.cs "script"), it enables dynamic camera movement based on player input. With improvements such as an Interactable interface and visual feedback, it can be adapted for more complex interaction systems.
