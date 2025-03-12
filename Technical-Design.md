@@ -20,7 +20,7 @@ flowchart TD
 # **CameraControl Script**
 
 ## **1. Overview**
-The `CameraControl` script is a Unity C# script designed to control the camera's movement, rotation, and zooming behavior. It allows the camera to pivot around a specified point, zoom in and out, and rotate based on user input (mouse movements and scroll wheel).
+The [`CameraControl`](https://github.com/boi-one/proefexamen/blob/Development/Assets/Scripts/CameraControl.cs "script") script is a Unity C# script designed to control the camera's movement, rotation, and zooming behavior. It allows the camera to pivot around a specified point, zoom in and out, and rotate based on user input (mouse movements and scroll wheel).
 
 ---
 
@@ -126,7 +126,7 @@ The `CameraControl` script is a Unity C# script designed to control the camera's
 ---
 
 ## **6. Example Usage**
-1. Attach the `CameraControl` script to a camera GameObject in the scene.
+1. Attach the [`CameraControl`](https://github.com/boi-one/proefexamen/blob/Development/Assets/Scripts/CameraControl.cs "script") script to a camera GameObject in the scene.
 2. Assign a `pivotPoint` (e.g., an empty GameObject) in the Unity Inspector.
 3. Use the mouse scroll wheel to zoom in and out.
 4. Hold the right mouse button and move the mouse to rotate the camera around the `pivotPoint`.
@@ -201,4 +201,209 @@ public class CameraControl : Interaction
 ```
 
 ## **8. Conclusion**
-The `CameraControl` script provides a flexible and intuitive way to control a camera in a 3D environment. With improvements such as smooth transitions and input customization, it can be adapted for various use cases, including games, simulations, and interactive applications.
+The [`CameraControl`](https://github.com/boi-one/proefexamen/blob/Development/Assets/Scripts/CameraControl.cs "script") script provides a flexible and intuitive way to control a camera in a 3D environment. With improvements such as smooth transitions and input customization, it can be adapted for various use cases, including games, simulations, and interactive applications.
+
+# **ScoreSystem Script**
+
+## **1. Overview**
+The [`ScoreSystem`](https://github.com/boi-one/proefexamen/blob/Development/Assets/Scripts/ScoreSystem.cs "script") script is a Unity C# script designed to manage scoring, progress tracking, and game state transitions (e.g., winning or losing) in a game. It uses a singleton pattern (`SingletonMonobehaviour`) to ensure only one instance exists in the scene. The script tracks player progress, updates a timer, and triggers events based on game conditions (e.g., time running out or completing objectives).
+
+---
+
+## **2. Key Components**
+
+### **2.1 Variables**
+- **`reference` (Transition)**:
+  - A reference to a `Transition` object used for scene transitions.
+
+- **`Angry` (UnityEvent)**:
+  - An event triggered when the player makes a mistake (e.g., incorrect action).
+
+- **`Win` (UnityEvent)**:
+  - An event triggered when the player completes all objectives.
+
+- **`NoTimeLeft` (UnityEvent)**:
+  - An event triggered when the timer runs out.
+
+- **`invokeNoTimeLeft` (Func<string>)**:
+  - A delegate that handles the logic for when the timer runs out. It starts a transition, invokes the `NoTimeLeft` event, and disables the script.
+
+- **`difficultyMultiplier` (int)**:
+  - A multiplier that adjusts the difficulty by affecting the timer's speed.
+
+- **`scoreTimer` (float)**:
+  - A timer that counts down based on `difficultyMultiplier`. When it reaches 0, the player loses.
+
+- **`progress` (float)**:
+  - Tracks the player's progress as a percentage of completed objectives.
+
+- **`popUpImage` (Image)**:
+  - An image displayed when the player makes a mistake (e.g., an "Angry" icon).
+
+- **`scoreText` (Text)**:
+  - A UI text element that displays the remaining time.
+
+- **`progressBar` (Slider)**:
+  - A UI slider that visually represents the player's progress.
+
+- **`maximumAmountDirt` (List<Affliction>)**:
+  - A list of afflictions (e.g., dirt) that the player must resolve to win the game.
+
+---
+
+### **2.2 Methods**
+- **`Awake()`**:
+  - Initializes references to `Transition`, `popUpImage`, and other components.
+  - Sets up event listeners for `Angry`, `Win`, and `NoTimeLeft`.
+  - Populates the `maximumAmountDirt` list with afflictions from the `Patient` object.
+
+- **`Update()`**:
+  - Calls `ScoreManager()` every frame to update the timer and progress.
+
+- **`TimerCoroutine(float time)`**:
+  - A coroutine that reduces the timer by 5 seconds and displays the `popUpImage` for a specified duration.
+
+- **`ScoreManager()`**:
+  - Updates the player's progress and timer.
+  - Displays the remaining time in the `scoreText` UI element.
+  - Updates the `progressBar` slider.
+  - Triggers the `Win` event if all objectives are completed or the `NoTimeLeft` event if the timer runs out.
+
+---
+
+## **3. Functionality**
+
+### **3.1 Timer and Difficulty**
+- The `scoreTimer` counts down based on `Time.deltaTime` and is affected by the `difficultyMultiplier`.
+- When the timer reaches 0, the `invokeNoTimeLeft` delegate is called, triggering a transition to the "Lose" scene.
+
+### **3.2 Progress Tracking**
+- The player's progress is calculated as the percentage of resolved afflictions (`maximumAmountDirt`).
+- The `progressBar` slider is updated to reflect this progress.
+
+### **3.3 Event Handling**
+- **`Angry` Event**:
+  - Triggered when the player makes a mistake.
+  - Reduces the timer by 5 seconds and displays the `popUpImage` for 1 second.
+
+- **`Win` Event**:
+  - Triggered when all afflictions are resolved.
+  - Starts a transition to the "Win" scene.
+
+- **`NoTimeLeft` Event**:
+  - Triggered when the timer runs out.
+  - Starts a transition to the "Lose" scene.
+
+---
+
+## **4. Input Handling**
+- The script does not directly handle player input. Instead, it reacts to events triggered by other scripts (e.g., when the player resolves an affliction or makes a mistake).
+
+---
+
+## **5. Potential Improvements**
+1. **Dynamic Difficulty Adjustment**:
+   - Allow the `difficultyMultiplier` to change dynamically based on player performance.
+
+2. **Customizable Timer Penalties**:
+   - Make the timer penalty for mistakes (e.g., 5 seconds) configurable via the Unity Inspector.
+
+3. **Progress-Based Feedback**:
+   - Add visual or audio feedback when the player makes progress (e.g., resolving an affliction).
+
+4. **Multiple Endings**:
+   - Add more conditions for winning or losing (e.g., partial success if the player resolves some but not all afflictions).
+
+5. **Localization**:
+   - Support multiple languages for the `scoreText` UI element.
+
+---
+
+## **6. Example Usage**
+1. Attach the [`ScoreSystem`](https://github.com/boi-one/proefexamen/blob/Development/Assets/Scripts/ScoreSystem.cs "script") script to a GameObject in the scene.
+2. Assign references to the `Transition`, `popUpImage`, `scoreText`, and `progressBar` in the Unity Inspector.
+3. Trigger the `Angry` event when the player makes a mistake.
+4. Update the `maximumAmountDirt` list dynamically as afflictions are resolved.
+5. The script will automatically handle progress tracking, timer updates, and scene transitions.
+
+---
+
+## **7. Code Structure**
+```csharp
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
+using UnityEngine;
+using UnityEngine.Events;
+using UnityEngine.UI;
+using UnityEngine.SceneManagement;
+using TMPro;
+
+public class ScoreSystem : SingletonMonobehaviour<ScoreSystem>
+{
+    #region Variables
+
+    Transition reference;
+    public UnityEvent Angry;
+    public UnityEvent Win;
+    public UnityEvent NoTimeLeft;
+    Func<string> invokeNoTimeLeft => _invokeNoTimeLeft ??= () =>
+    {
+        reference.StartTransition();
+        NoTimeLeft.Invoke();
+        this.enabled = false;
+        return "0";
+    }; Func<string> _invokeNoTimeLeft;
+
+    public int difficultyMultiplier = 1;
+    float scoreTimer => _scoreTimer -= Time.deltaTime / difficultyMultiplier / 2;
+    float _scoreTimer = 100;
+    float progress;
+
+    public Image popUpImage;
+    Text scoreText => _scoreText ??= GetComponentInChildren<Text>(true);
+    Text _scoreText;
+    Slider progressBar => _progressBar ??= GetComponentInChildren<Slider>(true);
+    Slider _progressBar;
+    List<Affliction> maximumAmountDirt = new();
+
+    #endregion
+
+    void Awake()
+    {
+        FindObjectsByType<Transition>(FindObjectsSortMode.None).FirstOrDefault(_ => reference = _);
+        popUpImage = FindObjectsByType<Image>(FindObjectsSortMode.None).FirstOrDefault(_ => _.name == "Angry Icon");
+        Angry.AddListener(() => StartCoroutine(TimerCoroutine(1)));
+        maximumAmountDirt = Patient.reference.Parts.SelectMany(_ => _.Afflictions).Where(_ => _.Amount > 0).ToList();
+        Win.AddListener(() => reference.AddFunction(() => SceneManager.LoadScene("Win")));
+        NoTimeLeft.AddListener(() => reference.AddFunction(() => SceneManager.LoadScene("Lose")));
+    }
+
+    void Update() => ScoreManager();
+
+    IEnumerator TimerCoroutine(float time)
+    {
+        _scoreTimer -= 5;
+        popUpImage.enabled = true;
+        yield return new WaitForSeconds(time);
+        popUpImage.enabled = false;
+    }
+
+    void ScoreManager()
+    {
+        progress = maximumAmountDirt.Count(_ => _.Amount == 0) / (float)maximumAmountDirt.Count;
+        scoreText.text = scoreTimer > 0 ? ((int)(difficultyMultiplier * scoreTimer)).ToString() : invokeNoTimeLeft();
+        progressBar.value = progress;
+        new Action(progress == 1 ? (Action)(() =>
+        {
+            reference.StartTransition();
+            Win.Invoke();
+            this.enabled = false;
+        }) : () => { }).Invoke();
+    }
+}
+```
+
+## **8. Conclusion**
+The [`ScoreSystem`](https://github.com/boi-one/proefexamen/blob/Development/Assets/Scripts/ScoreSystem.cs "script") script provides a robust system for managing scoring, progress tracking, and game state transitions. It is highly customizable and can be adapted for various game mechanics and scenarios. With improvements such as dynamic difficulty adjustment and additional feedback mechanisms, it can enhance the player experience significantly.
