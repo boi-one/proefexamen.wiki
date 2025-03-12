@@ -1,3 +1,11 @@
+# **CameraControl Script**
+
+<details>
+<summary><strong>1. Overview</strong></summary>
+
+The `CameraControl` script is a Unity C# script designed to control the camera's movement, rotation, and zooming behavior. It allows the camera to pivot around a specified point, zoom in and out, and rotate based on user input (mouse movements and scroll wheel).
+
+</details>
 Description;  
   
 This document contains the technical designs for the features in our game.
