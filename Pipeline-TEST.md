@@ -48,9 +48,9 @@ Assets
 
 ### Developers
 1. Create a feature  
-1,5. TEST FEATURE
-2. Lead reviews it in a pull request  
-3. Merge to the `develop` branch  
+2. TEST FEATURE
+3. Lead reviews it in a pull request  
+4. Merge to the `develop` branch  
 
 **Note**: When exporting a mesh from Blender, ensure the pivot point is centered or at the bottom of the model.
 
