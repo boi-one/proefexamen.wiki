@@ -48,6 +48,7 @@ Assets
 
 ### Developers
 1. Create a feature  
+1,5. TEST FEATURE
 2. Lead reviews it in a pull request  
 3. Merge to the `develop` branch  
 
