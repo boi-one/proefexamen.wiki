@@ -91,7 +91,8 @@ Assets
 
 - Developers may create new branches for each feature.  
 - Artists work in the same branch but should create separate Unity scenes named after themselves.  
-- **Pull Requests** must be reviewed by the Lead Developer before merging into the `develop` branch.  
+- **Pull Requests** must be reviewed by the Lead Developer before merging into the `Master` branch.
+- **Pull Requests** must be reviewed by another person before merging into the `Development` branch.
 
 ---
 
