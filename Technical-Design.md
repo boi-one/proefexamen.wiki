@@ -518,3 +518,179 @@ public class Interaction : MonoBehaviour
 
 ## **8. Conclusion**
 The [`Interaction`](https://github.com/boi-one/proefexamen/blob/Development/Assets/Scripts/Interaction.cs "script") script provides a simple yet effective way to handle player interactions with objects in the scene. By updating the [`CameraControl.pivotPoint`](https://github.com/boi-one/proefexamen/blob/Development/Assets/Scripts/CameraControl.cs "script"), it enables dynamic camera movement based on player input. With improvements such as an Interactable interface and visual feedback, it can be adapted for more complex interaction systems.
+
+----------
+
+## Tooth afflictions
+In the tooth class during Awake the meshRenderer is grabbed from the tooth then for each affliction the corresponding material is applied to the material list of the tooth. Then the affliction level is determined per tooth, depending on the difficulty. The affliction level is passed to the shader that is on the material and that determines the visual intensity of the affliction.
+
+```cpp
+public void Awake()
+{
+    meshRenderer = GetComponentInChildren<MeshRenderer>();
+    List<Material> toothAfflicions = new List<Material>();
+    foreach (var affliction in Afflictions)
+    {
+        toothAfflicions.Add(meshRenderer.materials[0]);
+        toothAfflicions.Add(affliction.material);
+
+        int chance = affliction.Type == AfflictionType.hole ? 6 : 3;
+        if (Mathf.FloorToInt(UnityEngine.Random.Range(1, chance * ScoreSystem.reference.difficultyMultiplier)) == 1)
+            affliction.Amount = UnityEngine.Random.Range(0.3f, 1.0f);
+    }
+    meshRenderer.SetMaterials(toothAfflicions);
+}
+```
+
+The uniform in the shader is updated to the affliction amount of the corresponding affliction.
+
+```cpp
+meshRenderer.materials[i].SetFloat("_Dirtyness", Afflictions[i].Amount);
+```
+
+
+### Tooth shader
+
+The tooth shader has properties that you can adjust in the inspector, the tooth shader has 2 textures the clean and dirty texture. Dirtyness is the value how far between the 2 is interpolated. 1 is completely dirty and 0 is completely clean.
+There is also a color value that adjusts the color of the mesh.
+```cpp
+Properties
+{
+    _Color("Color", color) = (1, 1, 1, 1)
+    _CleanTex ("Clean Texture", 2D) = "white" {}
+    _DirtyTex ("Dirty Texture", 2D) = "white" {}
+    _Dirtyness("Dirtyness", Range(0.0, 1.0)) = 1.0
+}
+```
+De variable moeten de zelfde naam hebben als de properties om ze te kunnen gebruiken.
+```cpp
+fixed4 _Color;
+sampler2D _CleanTex;
+sampler2D _DirtyTex;
+float _Dirtyness;   
+```
+
+The vertex shader is called for each vertex in the mesh. UnityObjectToClipPos converts the vertices to clipspace. The UV in the vertex shader maps the texture onto the mesh. o is the output.
+
+```cpp
+v2f vert (appdata v)
+{
+    v2f o;
+    o.vertex = UnityObjectToClipPos(v.vertex);
+    o.uv = v.uv;
+    return o;
+}   
+```
+The fragment shader is called for every pixel within the boundaries of the vertices. i is the input, which is returned by the vertex shader as o. The 2 textures clean and dirty are mixed.
+```cpp
+fixed4 frag (v2f i) : SV_Target
+{
+    fixed4 ctextureColor = tex2D(_CleanTex, i.uv);
+    fixed4 dtextureColor = tex2D(_DirtyTex, i.uv);
+    return lerp(ctextureColor, dtextureColor, _Dirtyness) * _Color;
+}
+```
+---
+## Transition effect
+The effect must be on an image. This attribute takes care of that.
+```cpp
+[RequireComponent(typeof(Image))]
+```
+In the `Awake()` the image is assigned, and the canvas is added to DontDestroyOnLoad.
+```cpp
+void Awake()
+{
+    reference = this;
+    transitionImage = GetComponent<Image>();
+    DontDestroyOnLoad(transform.parent.gameObject);
+}
+```
+The transition screen alpha is updated every frame so that when `TransitionFade` is called the fade effect happens.
+```cpp
+void Update()
+{
+    if(transitionScreen) 
+        transitionScreen.alpha = alpha;
+
+    if (startTransition)
+    {
+        TransitionFade(transitionSpeed, waitTime);
+    }
+}
+```
+
+The `StartTransition` function has multiple parameters.
+color: what color the fade is.
+transitionSpeed: how fast it transitions.
+waitTime: how long it takes before it fades out again.
+loading: whether the loading screen is called.
+
+the function assigns the variables to the transition class and starts the transition.
+
+```cpp
+public void StartTransition(Vector3 color = default, float transitionSpeed = 3f, float waitTime = 3f, bool loading = true)
+{
+    if (loading)
+    {
+        transitionImage.sprite = Images[0];
+        StartCoroutine(LoadingScreen(0.5f));
+    }
+    else transitionImage.sprite = null;
+    this.transitionSpeed = transitionSpeed;
+    this.waitTime = waitTime;
+    startTransition = true;
+    transitioningBack = false;
+}
+```
+
+With `AddFunction` you can add a function that will be triggered during the fade effect. The function will be removed after it is called.
+```cpp
+    public void AddFunction(Action function)
+    {
+        void Temp()
+        {
+            transitionEvent -= Temp;
+
+            function.Invoke();
+        }
+
+        transitionEvent += Temp;
+    }
+```
+
+FadeIn fades the screen in.
+
+```cpp
+    void FadeIn(float speed = 1f)
+    {
+        if (alpha < 1) alpha += 0.1f * (speed * Time.deltaTime);
+    }
+```
+FadeOut fades the screen out.
+```cpp
+    void FadeOut(float speed = 1f)
+    {
+        if (alpha > 0) alpha -= 0.1f * (speed * Time.deltaTime);
+    }
+```
+`TransitionFade` has 2 parameters, how fast the transition happens, and how long it stays black before fading out. The fade in waits a few seconds, triggers the function and fades out again.
+
+```cpp
+    public void TransitionFade(float speed = 3f, float waitTime = 3f)
+    {
+        if (!transitioningBack) FadeIn(speed);
+        if (alpha >= 1 && !transitioningBack)
+        {
+            transitioningBack = true;
+            waitTime += Time.time;
+            transitionEvent();
+        }
+        if (Time.time > waitTime && transitioningBack)
+        {
+            FadeOut(speed);
+        }
+    }
+```
+
+
+
