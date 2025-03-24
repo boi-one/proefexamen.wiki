@@ -14,3 +14,8 @@
 ## Merge Conflicts
 
 - **Merge conflicts** should be resolved by the person who caused them.
+
+## Merges
+
+- Only merge develop into the branch you're currently working in. Don't merge other branches together.
+- Only merge when it's necessary.
