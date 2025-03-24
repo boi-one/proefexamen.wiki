@@ -129,3 +129,5 @@ foreach(var e in new(Action, int)[]
   
 Things have to be open to extension, closed to modification.  
 If you've made some system, make it possible to add-on functionality without modifying the original code!
+
+## 10: If modifying code, make sure it keeps its original functionality!
